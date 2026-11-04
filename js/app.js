@@ -8,7 +8,7 @@ const produkUmkm = [
   { nama: "Roti Bakar Sore", kategori: "Snack", harga: 12000, stok: 8, unggulan: true }
 ];
 
-// 2. Function Contract, Format Rupiah
+// 2. Helper Functions
 function formatRupiah(nilai) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -17,7 +17,6 @@ function formatRupiah(nilai) {
   }).format(nilai);
 }
 
-// 3. Function Contract, Penentu Status Stok
 function statusStok(stok) {
   if (stok <= 0) {
     return { label: "Habis", className: "empty" };
@@ -28,7 +27,6 @@ function statusStok(stok) {
   return { label: "Tersedia", className: "available" };
 }
 
-// 4. Function Helper: Label Kategori
 function labelKategori(kategori) {
   switch (kategori) {
     case "Kopi":
@@ -42,61 +40,123 @@ function labelKategori(kategori) {
   }
 }
 
-// 5. Function Contract,Kartu Produk 
-function buatKartuProduk(produk) {
-  const status = statusStok(produk.stok);
-  const kategoriText = labelKategori(produk.kategori);
-  const labelAksi = produk.stok > 0 ? "Siap dipesan" : "Hubungi admin";
-  const badgeUnggulan = produk.unggulan ? `<span class="badge-featured">Unggulan</span>` : "";
+// 3. DOM Selection 
+const produkGrid = document.querySelector("#produk-dinamis") || document.querySelector("#produk-grid");
+const produkStatus = document.querySelector("#produk-ringkasan") || document.querySelector("#produk-status");
+const produkUnggulanEl = document.querySelector("#produk-unggulan");
+const tombolFilter = document.querySelectorAll("[data-filter]");
 
-  return `
-    <article class="js-product-card">
-      ${badgeUnggulan}
-      <h3>${produk.nama}</h3>
-      <p>${kategoriText}</p>
-      <p class="price">${formatRupiah(produk.harga)}</p>
-      <span class="stock-badge ${status.className}">${status.label}</span>
-      <p><small>${labelAksi}</small></p>
-    </article>
-  `;
+// 4. Function Pembuat Elemen DOM Produk 
+function buatElemenProduk(produk) {
+  const card = document.createElement("article");
+  card.classList.add("product-card", "js-product-card");
+
+  if (produk.unggulan) {
+    const badge = document.createElement("span");
+    badge.classList.add("badge-featured");
+    badge.textContent = "Unggulan";
+    card.append(badge);
+  }
+
+  const title = document.createElement("h3");
+  title.textContent = produk.nama;
+
+  const category = document.createElement("p");
+  category.classList.add("category-note");
+  category.textContent = labelKategori(produk.kategori);
+
+  const price = document.createElement("p");
+  price.classList.add("price");
+  price.textContent = formatRupiah(produk.harga);
+
+  const stock = document.createElement("span");
+  const status = statusStok(produk.stok);
+  stock.classList.add("stock-badge");
+  if (status.className) {
+    stock.classList.add(status.className);
+  }
+  stock.textContent = status.label;
+
+  // Tombol Sembunyikan u/ remove
+  const removeButton = document.createElement("button");
+  removeButton.type = "button";
+  removeButton.textContent = "Sembunyikan";
+  removeButton.classList.add("ghost-button");
+  removeButton.addEventListener("click", () => {
+    card.remove();
+    if (produkStatus) {
+      produkStatus.textContent = "Satu kartu disembunyikan dari tampilan sementara.";
+    }
+  });
+
+  card.append(title, category, price, stock, removeButton);
+  return card;
 }
 
-// 6. Function Utama, Render Produk ke DOM
-function renderProduk() {
-  const grid = document.querySelector("#produk-dinamis");
-  const ringkasan = document.querySelector("#produk-ringkasan");
-  const unggulan = document.querySelector("#produk-unggulan");
+// 5. Function Pembuat Empty State 
+function buatEmptyState(kategori) {
+  const empty = document.createElement("p");
+  empty.classList.add("empty-state");
+  empty.textContent = `Belum ada produk pada kategori ${kategori}.`;
+  return empty;
+}
 
-  // Guard condition  cegah error pada halaman selain produk.html
-  if (!grid || !ringkasan) {
+// 6. Function Utama Rendering Data 
+function renderProduk(kategoriAktif = "Semua") {
+  // Guard condition DOM
+  if (!produkGrid || !produkStatus) {
     console.warn("Target render produk tidak ditemukan di halaman ini.");
     return;
   }
 
-  // Debugging log
-  produkUmkm.forEach((produk) => {
-    console.log("Debug produk:", produk.nama, "stok:", produk.stok);
-  });
+  // Filter Data Produk
+  const produkTampil = kategoriAktif === "Semua"
+    ? produkUmkm
+    : produkUmkm.filter((produk) => produk.kategori === kategoriAktif);
 
-  // Pemrosesan Data Menggunakan Array Method,filter, find, map
-  const produkTersedia = produkUmkm.filter((produk) => produk.stok > 0);
-  const produkUnggulan = produkUmkm.find((produk) => produk.unggulan === true);
-  const markupProduk = produkTersedia.map(buatKartuProduk).join("");
+  // Kosongkan container lama agar kartu tidak double
+  produkGrid.replaceChildren();
 
-  // Update DOM
-  grid.innerHTML = markupProduk;
-  ringkasan.textContent = `${produkTersedia.length} produk tersedia dari ${produkUmkm.length} data.`;
-
-  // Up teks produk 
-  if (unggulan) {
-    unggulan.textContent = produkUnggulan
-      ? `Produk unggulan: ${produkUnggulan.nama}`
-      : "Belum ada produk unggulan.";
+  // Cek Empty State, Jika hasil filter 0
+  if (produkTampil.length === 0) {
+    produkGrid.append(buatEmptyState(kategoriAktif));
+    produkStatus.textContent = `0 produk ditemukan untuk kategori ${kategoriAktif}.`;
+    return;
   }
 
-  // Inspeksi tabel 
-  console.table(produkUmkm);
+  // Render Setiap Produk ke DOM
+  produkTampil.forEach((produk) => {
+    produkGrid.append(buatElemenProduk(produk));
+  });
+
+  // Update Status Teks
+  produkStatus.textContent = `${produkTampil.length} produk ditampilkan (Kategori: ${kategoriAktif}).`;
+
+  // Update Produk Unggulan
+  if (produkUnggulanEl) {
+    const unggulan = produkUmkm.find((p) => p.unggulan);
+    produkUnggulanEl.textContent = unggulan
+      ? `Produk unggulan: ${unggulan.nama}`
+      : "Belum ada produk unggulan.";
+  }
 }
 
-// run func jika dom siap
-document.addEventListener("DOMContentLoaded", renderProduk);
+// 7. Event Listener Tombol Filter (P11: addEventListener & classList)
+tombolFilter.forEach((tombol) => {
+  tombol.addEventListener("click", (event) => {
+    const tombolAktif = event.currentTarget;
+    const kategori = tombolAktif.dataset.filter;
+
+    // Reset class is-active
+    tombolFilter.forEach((item) => item.classList.remove("is-active"));
+    tombolAktif.classList.add("is-active");
+
+    // Render ulang katalog
+    renderProduk(kategori);
+  });
+});
+
+// Run awal saat DOM siap
+document.addEventListener("DOMContentLoaded", () => {
+  renderProduk("Semua");
+});
