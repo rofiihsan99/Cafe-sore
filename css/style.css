@@ -123,7 +123,7 @@ section h2 {
     padding-bottom: 5px;
 }
 
-/* Katalog Statis (P03-P08) */
+/* Katalog Statis */
 .menu-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -524,6 +524,32 @@ footer {
     text-align: left;
 }
 
+.preference-panel {
+    text-align: left;
+}
+
+.preference-note {
+    margin-bottom: 1rem;
+    color: var(--color-muted);
+}
+
+.preference-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center; gap: 12px;
+}
+
+#status-pref {
+    margin-top: 10px;
+    font-weight: bold;
+    min-height: 1.4rem;
+}
+
+#status-pref.is-warning {
+    color: #b91c1c;
+}
+
 .checkbox-field {
     flex-direction: row;
     align-items: center;
@@ -560,4 +586,228 @@ footer {
     word-break: break-word;
     font-family: inherit;
     font-size: 0.9rem;
+}
+
+/* Tombol preferensi*/
+.pref-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    max-width: 100%;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease,
+        color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pref-button:hover {
+    transform: translateY(-1px);
+}
+
+.pref-button:active {
+    transform: translateY(0);
+}
+
+.pref-button--save {
+    background-color: var(--color-primary, #8c533e);
+    border-color: var(--color-primary, #8c533e);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(74, 44, 42, 0.18);
+}
+
+.pref-button--save:hover,
+.pref-button--save:focus-visible {
+    background-color: var(--color-primary-strong, #4a2c2a);
+    border-color: var(--color-primary-strong, #4a2c2a);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(74, 44, 42, 0.25);
+}
+
+.pref-button--delete {
+    background-color: #ffffff;
+    border-color: #d9a79c;
+    color: #991b1b;
+    box-shadow: 0 2px 6px rgba(153, 27, 27, 0.08);
+}
+
+.pref-button--delete:hover,
+.pref-button--delete:focus-visible {
+    background-color: #fdf2f0;
+    border-color: #991b1b;
+    color: #991b1b;
+    box-shadow: 0 4px 12px rgba(153, 27, 27, 0.15);
+}
+
+.pref-button:focus-visible {
+    outline: 3px solid rgba(140, 83, 62, 0.35);
+    outline-offset: 3px;
+}
+
+/*Fetch API & JSON Catalog*/
+.catalog-status {
+    max-width: 42rem;
+    margin: 0.85rem auto 0;
+    padding: 0.7rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.4;
+    transition: background-color 0.2s ease, border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.catalog-status.loading {
+    background-color: #fef3c7;
+    border-color: #fcd34d;
+    color: #92400e;
+}
+
+.catalog-status.success {
+    background-color: #dcfce7;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.catalog-status.empty {
+    background-color: #e2e8f0;
+    border-color: #cbd5e1;
+    color: #475569;
+}
+
+.catalog-status.error {
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+/* Grid katalog*/
+.js-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Kartu produk */
+.js-product-grid .js-product-card,
+.js-product-grid .product-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    max-width: 340px;
+    justify-self: center;
+    padding: 16px;
+    border: 1px solid #eadfd7;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.js-product-grid .js-product-card:hover,
+.js-product-grid .product-card:hover {
+    transform: translateY(-3px);
+    border-color: #d9a79c;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Gambar produk */
+.js-product-grid .product-image {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #f4f1ea;
+    flex-shrink: 0;
+}
+
+/* Judul dan harga */
+.js-product-grid .js-product-card h3,
+.js-product-grid .product-card h3 {
+    margin: 0;
+    color: #3f2a24;
+    font-size: 1.05rem;
+    line-height: 1.35;
+}
+
+.js-product-grid .price {
+    margin: 0;
+    color: var(--color-primary, #8c533e);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+/* Badge kategori, unggulan, dan status stok */
+.js-product-grid .category-note,
+.js-product-grid .badge-featured,
+.js-product-grid .stock-badge {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.js-product-grid .category-note {
+    margin: 0;
+    background-color: #f4f1ea;
+    color: #7c4a35;
+    font-style: normal;
+}
+
+.js-product-grid .badge-featured {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.js-product-grid .stock-badge {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.js-product-grid .stock-badge.out-of-stock {
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+/* Deskripsi produk */
+.js-product-grid .product-description {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+#produk-dinamis .empty-state {
+    margin: 0;
+    border-color: #d9a79c;
+    background-color: #fdf8f5;
+    color: #7c2d12;
+}
+
+.filter-bar .filter-button.is-active {
+    box-shadow: 0 3px 8px rgba(140, 83, 62, 0.22);
 }

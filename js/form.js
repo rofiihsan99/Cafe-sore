@@ -20,13 +20,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const STORAGE_KEY = "cafe-sore-preferensi-kontak";
   
-  // 2. Helper Pesan Error Aksesibel 
+  // 2. Helper Pesan Error
   function getFieldError(field) {
     const validity = field.validity;
     if (validity.valueMissing) return "Bagian ini wajib diisi.";
     if (validity.typeMismatch) return "Format data belum sesuai.";
     if (validity.tooShort) return `Isi minimal ${field.minLength} karakter.`;
-    if (validity.patternMismatch) return "Format nomor belum sesuai (contoh: 081234567890).";
+    if (validity.patternMismatch) return "Format nomor belum sesuai (contoh: 086619668603).";
     return "";
   }
 
@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function tampilkanPreview() {
     const data = new FormData(form);
 
-    // Ambil nilai checkbox waktu kontak jika ada
+    // Ambil nilai checkbox waktu kontak 
     const waktuKontakChecked = Array.from(document.querySelectorAll('input[name="waktu_kontak"]:checked'))
       .map((el) => el.nextElementSibling ? el.nextElementSibling.textContent.trim() : el.value)
       .join(", ");
@@ -132,18 +132,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 6. localStorage, json
   function simpanPreferensi() {
-    const data = new FormData(form);
+    const paketSelect = document.querySelector("#paket");
+    const topikTerpilih = document.querySelector('input[name="topik"]:checked');
+    const paket = paketSelect ? paketSelect.value.trim() : "";
+    const topik = topikTerpilih ? topikTerpilih.value.trim() : "";
+
+    // Jangan simpan objek kosong
+    if (!paket && !topik) {
+      if (statusPref) {
+        statusPref.textContent = "Pilih paket atau topik terlebih dahulu sebelum menyimpan preferensi.";
+        statusPref.classList.add("is-warning");
+      }
+      return;
+    }
+
     const preferensi = {
-      paket: data.get("paket") || "",
-      topik: data.get("topik") || "",
+      paket,
+      topik,
       updatedAt: new Date().toISOString()
     };
 
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(preferensi));
-      if (statusPref) statusPref.textContent = "Preferensi paket & topik berhasil disimpan secara lokal.";
+      if (statusPref) {
+        statusPref.textContent = "Preferensi paket & topik berhasil disimpan secara lokal.";
+        statusPref.classList.remove("is-warning");
+      }
     } catch (error) {
       console.warn("Gagal menyimpan preferensi ke localStorage:", error);
+      if (statusPref) {
+        statusPref.textContent = "Preferensi gagal disimpan. Penyimpanan lokal mungkin tidak tersedia.";
+        statusPref.classList.add("is-warning");
+      }
     }
   }
 
@@ -166,6 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (statusPref) {
         statusPref.textContent = `Preferensi lokal dimuat (Terakhir diperbarui: ${new Date(preferensi.updatedAt).toLocaleTimeString("id-ID")}).`;
+        statusPref.classList.remove("is-warning");
       }
     } catch (error) {
       console.warn("Data preferensi tidak valid atau rusak, menghapus dari storage.", error);
@@ -178,7 +199,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const paketSelect = document.querySelector("#paket");
     if (paketSelect) paketSelect.value = "";
     topikInputs.forEach((r) => (r.checked = false));
-    if (statusPref) statusPref.textContent = "Preferensi lokal telah dihapus.";
+    if (statusPref) {
+      statusPref.textContent = "Preferensi lokal telah dihapus.";
+      statusPref.classList.remove("is-warning");
+    }
   }
 
   // Event listener tombol preferensi lokal

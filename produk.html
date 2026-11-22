@@ -6,7 +6,6 @@
     <title>Cafe Sore - Katalog Produk</title>
 
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/app.js" defer></script>
     <link rel="icon" href="data:,">
 </head>
 <body>
@@ -27,13 +26,14 @@
     </header>
 
     <main>
-        <!-- Section Katalog Dinamis Interaktif P11 -->
+       
         <section class="section" aria-labelledby="produk-dinamis-title">
             <div class="section-header">
-                <p class="eyebrow">Data JavaScript</p>
-                <h2 id="produk-dinamis-title">Produk dari Data Lokal</h2>
-                <p id="produk-ringkasan" class="produk-status">Data produk akan dimuat di JavaScript.</p>
-                <p id="produk-unggulan">Produk unggulan akan ditentukan melalui JavaScript.</p>
+                <p class="eyebrow">Data JSON & Fetch API</p>
+                <h2 id="produk-dinamis-title">Katalog Produk Dinamis</h2>
+                <p id="catalog-status" class="catalog-status" aria-live="polite">Menyiapkan katalog produk...</p>
+                <p id="produk-ringkasan">Menunggu data produk.</p>
+                <p id="produk-unggulan">Produk unggulan akan muncul setelah data dimuat.</p>
             </div>
 
             <!-- Bilah Tombol Filter Kategori -->
@@ -45,19 +45,19 @@
                 <button type="button" class="filter-button" data-filter="Bundling">Bundling</button>
             </div>
 
-            <!-- Target Grid Produk Dinamis -->
-            <div id="produk-dinamis" class="js-product-grid product-grid" aria-live="polite"></div>
+            
+            <div id="produk-dinamis" class="js-product-grid"></div>
         </section>
 
         <section id="highlight-produk">
             <h2>Produk Unggulan Kami</h2>
             <div style="display: flex; gap: 20px; flex-wrap: wrap;">
                 <figure style="margin: 0;">
-                    <img src="assets/images/produk-1.jpg" alt="Segelas Kopi Susu Sore dingin dengan es batu" style="width: 300px; height: 300px; object-fit: cover; border-radius: 8px;">
+                    <img src="assets/images/kopi-susu.jpeg" alt="Segelas Kopi Susu Sore dingin dengan es batu" style="width: 300px; height: 300px; object-fit: cover; border-radius: 8px;">
                     <figcaption style="text-align: center; margin-top: 10px;">Signature drink: Kopi Susu Sore</figcaption>
                 </figure>
                 <figure style="margin: 0;">
-                    <img src="assets/images/produk-2.jpg" alt="Roti bakar hangat dengan isian lumer" style="width: 300px; height: 300px; object-fit: cover; border-radius: 8px;">
+                    <img src="assets/images/Roti-bakar.jpeg" alt="Roti bakar hangat dengan isian lumer" style="width: 300px; height: 300px; object-fit: cover; border-radius: 8px;">
                     <figcaption style="text-align: center; margin-top: 10px;">Camilan favorit: Roti Bakar Sore</figcaption>
                 </figure>
             </div>
@@ -103,5 +103,6 @@
         <p>&copy; 2026 Cafe Sore Pekalongan. All rights reserved.</p>
     </footer>
 
+    <script type="module" src="js/catalog-api.js"></script>
 </body>
 </html>

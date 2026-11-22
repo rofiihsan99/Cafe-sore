@@ -48,37 +48,48 @@
                 </div>
 
                 <div class="field">
-                    <label for="telepon">Nomor Telepon / WhatsApp</label>
+                    <label for="telepon">Nomor WhatsApp</label>
                     <input id="telepon" name="telepon" type="tel" pattern="^08[0-9]{8,11}$" placeholder="Contoh: 081234567890" aria-describedby="telepon-error">
                     <p id="telepon-error" class="field-error" aria-live="polite"></p>
                 </div>
 
-                <div class="field">
-                    <label for="paket">Pilihan Paket Minim</label>
-                    <select id="paket" name="paket" required aria-describedby="paket-error">
-                        <option value="">-- Pilih Paket --</option>
-                        <option value="rumahan">Paket Rumahan (Kopi Botolan)</option>
-                        <option value="kantor">Paket Kantor (Coffee Break)</option>
-                        <option value="reseller">Paket Reseller / Partnership</option>
-                    </select>
-                    <p id="paket-error" class="field-error" aria-live="polite"></p>
-                </div>
+                <fieldset class="field-group preference-panel">
+                    <legend>Preferensi Pelanggan Lokal</legend>
+                    <p class="preference-note">Simpan preferensi pilihan paket dan topik Anda agar otomatis terisi kembali saat mengunjungi situs Cafe Sore.</p>
 
-                <fieldset class="field-group">
-                    <legend>Topik Pertanyaan</legend>
-                    <div>
-                        <input type="radio" id="topik-produk" name="topik" value="produk">
-                        <label for="topik-produk">Ketersediaan Produk & Menu</label>
+                    <div class="field">
+                        <label for="paket">Pilihan Paket</label>
+                        <select id="paket" name="paket" required aria-describedby="paket-error">
+                            <option value="">-- Pilih Paket --</option>
+                            <option value="rumahan">Paket Rumahan (Kopi Botol)</option>
+                            <option value="kantor">Paket Kantor (Coffee Break)</option>
+                            <option value="reseller">Paket Reseller / Partnership</option>
+                        </select>
+                        <p id="paket-error" class="field-error" aria-live="polite"></p>
                     </div>
-                    <div>
-                        <input type="radio" id="topik-reservasi" name="topik" value="reservasi">
-                        <label for="topik-reservasi">Reservasi Tempat / Event</label>
+
+                    <fieldset class="field-group">
+                        <legend>Topik Pertanyaan</legend>
+                        <div>
+                            <input type="radio" id="topik-produk" name="topik" value="produk">
+                            <label for="topik-produk">Ketersediaan Produk & Menu</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="topik-reservasi" name="topik" value="reservasi">
+                            <label for="topik-reservasi">Reservasi Tempat / Event</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="topik-kerjasama" name="topik" value="kerjasama">
+                            <label for="topik-kerjasama">Kerjasama UMKM & Kemitraan</label>
+                        </div>
+                        <p id="topik-error" class="field-error" aria-live="polite"></p>
+                    </fieldset>
+
+                    <div class="preference-actions">
+                        <button type="button" id="btn-simpan-pref" class="pref-button pref-button--save">Simpan Preferensi</button>
+                        <button type="button" id="btn-hapus-pref" class="pref-button pref-button--delete">Hapus Preferensi</button>
                     </div>
-                    <div>
-                        <input type="radio" id="topik-kerjasama" name="topik" value="kerjasama">
-                        <label for="topik-kerjasama">Kerjasama UMKM & Kemitraan</label>
-                    </div>
-                    <p id="topik-error" class="field-error" aria-live="polite"></p>
+                    <p id="status-pref" class="status" aria-live="polite"></p>
                 </fieldset>
 
                 <div class="field">
@@ -89,7 +100,7 @@
 
                 <div class="field checkbox-field">
                     <input type="checkbox" id="setuju" name="setuju" required aria-describedby="setuju-error">
-                    <label for="setuju">Saya menyetujui data dummy ini ditampilkan pada preview lokal.</label>
+                    <label for="setuju">Saya menyetujui data ini ditampilkan di preview lokal.</label>
                     <p id="setuju-error" class="field-error" aria-live="polite"></p>
                 </div>
 
@@ -102,16 +113,6 @@
             </div>
         </section>
 
-        <!-- Panel Preferensi Pelanggan -->
-        <section class="section" style="margin-top: 30px;">
-            <h2>Preferensi Pelanggan Lokal</h2>
-            <p>Simpan preferensi pilihan paket dan topik Anda agar otomatis terisi kembali saat mengunjungi situs Cafe Sore.</p>
-            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
-                <button type="button" id="btn-simpan-pref" class="filter-button">Simpan Preferensi</button>
-                <button type="button" id="btn-hapus-pref" class="ghost-button" style="border-color: #991b1b; color: #991b1b;">Hapus Preferensi</button>
-            </div>
-            <p id="status-pref" class="status" aria-live="polite" style="margin-top: 10px; font-weight: bold;"></p>
-        </section>
     </main>
 
     <footer>

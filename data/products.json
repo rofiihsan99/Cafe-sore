@@ -1,0 +1,42 @@
+[
+  {
+    "id": "kopi-susu-sore",
+    "name": "Kopi Susu Sore",
+    "category": "Kopi",
+    "price": 15000,
+    "stock": 12,
+    "featured": true,
+    "description": "Kopi susu dingin dengan espresso lokal dan gula aren, cocok diminum sore hari.",
+    "image": "assets/images/kopi-susu.jpeg"
+  },
+  {
+    "id": "americano-senja",
+    "name": "Americano Senja",
+    "category": "Kopi",
+    "price": 12000,
+    "stock": 4,
+    "featured": false,
+    "description": "Americano dengan pilihan panas atau dingin, rasa kopi kuat dan menyegarkan.",
+    "image": "assets/images/americano.jpeg"
+  },
+  {
+    "id": "matcha-latte-sore",
+    "name": "Matcha Latte Sore",
+    "category": "Non-Kopi",
+    "price": 18000,
+    "stock": 0,
+    "featured": false,
+    "description": "Matcha latte lembut dengan susu segar, pilihan non-kopi favorit pengunjung.",
+    "image": "assets/images/matcha-latte.jpeg"
+  },
+  {
+    "id": "roti-bakar-sore",
+    "name": "Roti Bakar Sore",
+    "category": "Snack",
+    "price": 12000,
+    "stock": 8,
+    "featured": true,
+    "description": "Roti bakar hangat dengan isian cokelat keju yang lumer.",
+    "image": "assets/images/Roti-bakar.jpeg"
+  }
+]

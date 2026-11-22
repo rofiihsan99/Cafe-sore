@@ -46,7 +46,7 @@ const produkStatus = document.querySelector("#produk-ringkasan") || document.que
 const produkUnggulanEl = document.querySelector("#produk-unggulan");
 const tombolFilter = document.querySelectorAll("[data-filter]");
 
-// 4. Function Pembuat Elemen DOM Produk 
+// 4. Function, DOM Produk 
 function buatElemenProduk(produk) {
   const card = document.createElement("article");
   card.classList.add("product-card", "js-product-card");
@@ -117,7 +117,7 @@ function renderProduk(kategoriAktif = "Semua") {
   // Kosongkan container lama agar kartu tidak double
   produkGrid.replaceChildren();
 
-  // Cek Empty State, Jika hasil filter 0
+  // Cek Empty State, Jika hasilnya 0
   if (produkTampil.length === 0) {
     produkGrid.append(buatEmptyState(kategoriAktif));
     produkStatus.textContent = `0 produk ditemukan untuk kategori ${kategoriAktif}.`;
@@ -141,7 +141,7 @@ function renderProduk(kategoriAktif = "Semua") {
   }
 }
 
-// 7. Event Listener Tombol Filter (P11: addEventListener & classList)
+// 7. Event Listener Tombol Filter 
 tombolFilter.forEach((tombol) => {
   tombol.addEventListener("click", (event) => {
     const tombolAktif = event.currentTarget;
