@@ -1,8 +1,8 @@
 "use strict";
 
-// Katalog menu: memuat data/products.json, filter kategori, dan tautan pesan WhatsApp.
+// Katalog menu: memuat assets/data/products.json, filter kategori, dan tautan pesan WhatsApp.
 document.addEventListener("DOMContentLoaded", () => {
-  const DATA_URL = "../data/products.json";
+  const DATA_URL = "assets/data/products.json";
   const ASSET_BASE = "../";
   const WA_NUMBER = "6281157551964";
 
