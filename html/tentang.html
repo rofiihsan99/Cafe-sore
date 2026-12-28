@@ -3,59 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cafe Sore - Tentang Kami</title>
-    
+    <title>Tentang — Cafe Sore Pekalongan</title>
+    <meta name="description" content="Cerita Cafe Sore: ruang kumpul hangat di Pekalongan dengan kopi dari biji lokal, Wi-Fi dan stopkontak, serta harga yang ramah untuk mahasiswa.">
+    <meta name="theme-color" content="#f3e9d7">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a1a12'/%3E%3Ccircle cx='32' cy='30' r='15' fill='%23d99a55'/%3E%3Cpath d='M18 31h28a14 14 0 0 1-28 0z' fill='%23fbf5ea'/%3E%3C/svg%3E">
+    <link rel="preload" href="../assets/fonts/besley-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/app.js" defer></script>
-    <link rel="icon" href="data:,">
 </head>
 <body>
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
 
-    <header>
-    <h1>Cafe Sore</h1>
-    <p>Nongkrong dan ngafe santai di Pekalongan.</p>
-    <img src="../assets/images/cafeS.jpeg" alt="Suasana interior dan meja kopi Cafe Sore Pekalongan" width="500">
-    <nav>
-        <ul>
-            <li><a href="index.html">Beranda</a></li>
-            <li><a href="tentang.html">Tentang Kami</a></li>
-            <li><a href="produk.html">Katalog Produk</a></li>
-            <li><a href="galeri.html">Galeri</a></li>
-            <li><a href="kontak.html">Kontak</a></li>
-        </ul>
-    </nav>
-</header>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="../assets/images/logo-mark.jpeg" alt="" width="330" height="282">
+            <span class="brand-name">Cafe <em>Sore</em></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Navigasi utama">
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="produk.html">Menu</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="tentang.html" aria-current="page">Tentang</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+                <li class="nav-cta"><a href="kontak.html#form">Reservasi meja</a></li>
+            </ul>
+        </nav>
+        <a class="btn btn--primary btn--small header-cta" href="kontak.html#form">Reservasi meja</a>
+    </header>
 
-    <main>
-        <section id="profil">
-            <h2>Cerita Kami</h2>
-            <p>Cafe Sore didirikan di Pekalongan sebagai ruang kumpul yang hangat bagi mahasiswa, pekerja kreatif, dan masyarakat lokal. Kami percaya bahwa setiap cangkir kopi punya cerita, dan setiap sore punya ketenangan tersendiri.</p>
+    <main id="main" tabindex="-1">
+        <section class="about-intro" aria-labelledby="page-title">
+            <div class="wrap about-grid">
+                <div class="about-copy">
+                    <h1 id="page-title">Sore yang <em>kami rawat.</em></h1>
+                    <p class="lead">Cafe Sore adalah ruang kumpul sederhana di Pekalongan: tempat berhenti sebentar, mengerjakan tugas, atau mengobrol tanpa terburu-buru.</p>
+                </div>
+                <figure class="about-photo">
+                    <img src="../assets/images/tim.jpg" width="912" height="1144" alt="Barista Cafe Sore tersenyum sambil menyiapkan minuman di balik bar">
+                    <figcaption>Di balik bar, Jl. Gadjah Mada.</figcaption>
+                </figure>
+            </div>
         </section>
 
-        <section id="keunggulan">
-            <h2>Kenapa Memilih Kami?</h2>
-            <div class="menu-grid">
-                <article class="menu-item">
-                    <h3>Biji Kopi Lokal</h3>
-                    <p class="deskripsi">Dipetik dari petani lokal, dengan kualitas yang terbaik.</p>
-                </article>
+        <section class="section story-section" aria-labelledby="cerita-title">
+            <div class="wrap story-columns">
+                <h2 id="cerita-title">Berawal dari kebiasaan <em>nongkrong sore.</em></h2>
+                <div class="prose">
+                    <p>Cafe Sore didirikan di Pekalongan sebagai ruang kumpul yang hangat bagi mahasiswa, pekerja kreatif, dan masyarakat lokal. Kami ingin ada tempat yang terasa seperti ruang tamu bersama—tanpa harus mahal, tanpa harus cepat pulang.</p>
+                    <p>Setiap cangkir kopi punya cerita, dan setiap sore punya ketenangan tersendiri. Itu sebabnya kami memilih biji kopi dari petani lokal, menyiapkan camilan hangat, dan membiarkan siapa pun duduk lebih lama dari yang direncanakan.</p>
+                    <p>Datang sendiri atau beramai-ramai, semuanya diterima. Yang penting, kamu sempat menikmati sore.</p>
+                </div>
+            </div>
+        </section>
 
-                <article class="menu-item">
-                    <h3>Suasana Nyaman</h3>
-                    <p class="deskripsi">Dilengkapi stopkontak dan Wi-Fi cepat, pas untuk kerja tugas atau nongkrong.</p>
-                </article>
+        <section class="section values" aria-labelledby="values-title">
+            <div class="wrap">
+                <h2 id="values-title">Tiga hal yang <em>kami jaga.</em></h2>
+                <div class="values-list">
+                    <article class="value-row">
+                        <h3>Biji kopi lokal</h3>
+                        <p>Kopi kami datang dari petani lokal dan dipilih dengan teliti, supaya setiap cangkir punya karakter yang jelas dan jujur.</p>
+                    </article>
+                    <article class="value-row">
+                        <h3>Ruang untuk bekerja</h3>
+                        <p>Wi-Fi dan stopkontak tersedia untuk kamu yang ingin mengerjakan tugas, rapat kecil, atau menulis sampai sore selesai.</p>
+                    </article>
+                    <article class="value-row">
+                        <h3>Harga yang masuk akal</h3>
+                        <p>Kopi berkualitas tidak harus mahal. Harga kami dijaga tetap ramah untuk kantong mahasiswa dan kunjungan setiap hari.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-                <article class="menu-item">
-                    <h3>Harga Ramah</h3>
-                    <p class="deskripsi">Sajian kopi berkualitas dengan harga yang bersahabat untuk kantong mahasiswa.</p>
-                </article>
+        <section class="statement" aria-label="Prinsip Cafe Sore">
+            <div class="wrap">
+                <p>Setiap cangkir punya cerita. <em>Setiap sore punya ketenangan.</em></p>
+            </div>
+        </section>
+
+        <section class="section about-cta" aria-labelledby="about-cta-title">
+            <div class="wrap about-cta-grid">
+                <div>
+                    <h2 id="about-cta-title">Sudah cukup membaca?</h2>
+                    <p>Sore ini kami buka dari jam 13.00 sampai 18.00. Mampir, atau lihat dulu apa yang sedang tersedia.</p>
+                </div>
+                <div class="about-cta-actions">
+                    <a class="btn btn--primary" href="produk.html">
+                        Lihat menu
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                    <a class="link-arrow" href="kontak.html#form">Hubungi kami</a>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Cafe Sore Pekalongan. All rights reserved.</p>
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div class="footer-brand">
+                <img class="footer-mark" src="../assets/images/logo-mark.jpeg" alt="" width="330" height="282" loading="lazy">
+                <p class="footer-name">Cafe <em>Sore</em></p>
+                <p>Kopi, camilan hangat, dan sore yang pelan-pelan. Di Jl. Gadjah Mada, Pekalongan.</p>
+            </div>
+            <div class="footer-col">
+                <h2 class="footer-label">Buka</h2>
+                <p>Setiap hari<br><strong>13.00–18.00 WIB</strong></p>
+            </div>
+            <div class="footer-col">
+                <h2 class="footer-label">Mampir</h2>
+                <address>Jl. Gadjah Mada,<br>Pekalongan, Jawa Tengah</address>
+                <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+Sore+Jl.+Gadjah+Mada+Pekalongan" target="_blank" rel="noopener">Petunjuk arah</a></p>
+            </div>
+            <div class="footer-col">
+                <h2 class="footer-label">Sapa</h2>
+                <p><a href="https://wa.me/6281157551964" target="_blank" rel="noopener">WhatsApp 0811-5755-1964</a></p>
+                <p><a href="kontak.html#form">Kirim pesan atau reservasi</a></p>
+            </div>
+        </div>
+        <div class="wrap footer-bottom">
+            <p>&copy; <span data-year>2026</span> Cafe Sore Pekalongan.</p>
+            <p>Dibuat pelan-pelan di Pekalongan.</p>
+        </div>
     </footer>
-
 </body>
 </html>

@@ -7,7 +7,8 @@
     "stock": 12,
     "featured": true,
     "description": "Kopi susu dingin dengan espresso lokal dan gula aren, cocok diminum sore hari.",
-    "image": "assets/images/kopi-susu.jpeg"
+    "image": "assets/images/kopi-susu.jpeg",
+    "alt": "Segelas kopi susu dingin dengan es batu dan lapisan gula aren di Cafe Sore"
   },
   {
     "id": "americano-senja",
@@ -17,7 +18,8 @@
     "stock": 4,
     "featured": false,
     "description": "Americano dengan pilihan panas atau dingin, rasa kopi kuat dan menyegarkan.",
-    "image": "assets/images/americano.jpeg"
+    "image": "assets/images/americano.jpeg",
+    "alt": "Segelas Americano Senja berisi kopi hitam dan es batu di meja yang terkena cahaya sore"
   },
   {
     "id": "matcha-latte-sore",
@@ -27,7 +29,8 @@
     "stock": 0,
     "featured": false,
     "description": "Matcha latte lembut dengan susu segar, pilihan non-kopi favorit pengunjung.",
-    "image": "assets/images/matcha-latte.jpeg"
+    "image": "assets/images/matcha-latte.jpeg",
+    "alt": "Matcha latte dingin berlapis susu segar dengan es batu dan mangkuk matcha"
   },
   {
     "id": "roti-bakar-sore",
@@ -37,6 +40,7 @@
     "stock": 8,
     "featured": true,
     "description": "Roti bakar hangat dengan isian cokelat keju yang lumer.",
-    "image": "assets/images/Roti-bakar.jpeg"
+    "image": "assets/images/Roti-bakar.jpeg",
+    "alt": "Roti bakar hangat dengan cokelat lumer dan keju parut di atas piring putih"
   }
 ]

@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T10:19:25Z",
+  "title": "Design System: Cafe Sore",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Kertas",
+        "canonical": "#f3e9d7",
+        "tonalRamp": [
+          "#161108",
+          "#2d2518",
+          "#473f30",
+          "#625a4a",
+          "#7f7666",
+          "#a09786",
+          "#c4bdb0",
+          "#ebe4d6"
+        ]
+      },
+      "paper-light": {
+        "role": "neutral",
+        "displayName": "Kertas Terang",
+        "canonical": "#fbf5ea",
+        "tonalRamp": [
+          "#14110c",
+          "#2a261e",
+          "#443f36",
+          "#5f5a51",
+          "#7c776d",
+          "#9d988d",
+          "#c1bdb5",
+          "#e8e4dc"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Kertas Tua",
+        "canonical": "#e8d8bf",
+        "tonalRamp": [
+          "#181004",
+          "#302410",
+          "#4b3e29",
+          "#665943",
+          "#84755e",
+          "#a5967f",
+          "#c8bcaa",
+          "#efe3d0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta Arang",
+        "canonical": "#221610",
+        "tonalRamp": [
+          "#180f0b",
+          "#30231d",
+          "#4a3c35",
+          "#665750",
+          "#83746c",
+          "#a5948c",
+          "#c8bbb4",
+          "#efe1db"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Tinta Lembut",
+        "canonical": "#5b4638",
+        "tonalRamp": [
+          "#1b0e06",
+          "#342215",
+          "#4f3b2d",
+          "#6b5647",
+          "#897263",
+          "#ab9383",
+          "#ccbaad",
+          "#f4e0d4"
+        ]
+      },
+      "espresso": {
+        "role": "neutral",
+        "displayName": "Espresso",
+        "canonical": "#2a1a12",
+        "tonalRamp": [
+          "#1a0f09",
+          "#33221a",
+          "#4d3b32",
+          "#69564d",
+          "#877269",
+          "#a89389",
+          "#cbbab2",
+          "#f2e1d8"
+        ]
+      },
+      "coffee": {
+        "role": "secondary",
+        "displayName": "Kopi",
+        "canonical": "#6b412b",
+        "tonalRamp": [
+          "#220900",
+          "#401a04",
+          "#5c341e",
+          "#7a4f38",
+          "#996b54",
+          "#bc8c74",
+          "#dab5a2",
+          "#ffdccb"
+        ]
+      },
+      "terracotta": {
+        "role": "primary",
+        "displayName": "Terakota",
+        "canonical": "#b24a24",
+        "tonalRamp": [
+          "#260600",
+          "#471200",
+          "#702100",
+          "#9a3407",
+          "#bc532e",
+          "#e27550",
+          "#faa589",
+          "#ffdcd0"
+        ]
+      },
+      "terracotta-deep": {
+        "role": "primary",
+        "displayName": "Terakota Tua",
+        "canonical": "#8e3819",
+        "tonalRamp": [
+          "#260500",
+          "#471100",
+          "#702100",
+          "#933c1e",
+          "#b45a3c",
+          "#d97b5c",
+          "#f3a991",
+          "#ffdcd0"
+        ]
+      },
+      "caramel": {
+        "role": "secondary",
+        "displayName": "Karamel",
+        "canonical": "#d99a55",
+        "tonalRamp": [
+          "#1d0d00",
+          "#3a1f00",
+          "#5c3600",
+          "#814d00",
+          "#a4681d",
+          "#c78944",
+          "#e4b382",
+          "#ffdebd"
+        ]
+      },
+      "ok": {
+        "role": "supporting",
+        "displayName": "Stok Tersedia",
+        "canonical": "#2f5b3a",
+        "tonalRamp": [
+          "#001705",
+          "#003012",
+          "#1e4a2a",
+          "#3a6645",
+          "#578461",
+          "#77a681",
+          "#a5c8ac",
+          "#cbf0d2"
+        ]
+      },
+      "warn": {
+        "role": "supporting",
+        "displayName": "Stok Terbatas",
+        "canonical": "#85530f",
+        "tonalRamp": [
+          "#1d0d00",
+          "#392000",
+          "#5c3600",
+          "#804e05",
+          "#9f6b2e",
+          "#c28c50",
+          "#dfb589",
+          "#ffdebd"
+        ]
+      },
+      "danger": {
+        "role": "supporting",
+        "displayName": "Galat",
+        "canonical": "#9e2b20",
+        "tonalRamp": [
+          "#2b0000",
+          "#500000",
+          "#7d0100",
+          "#9f2c21",
+          "#c14c3e",
+          "#e76f5e",
+          "#ffa192",
+          "#ffdbd5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Judul hero dan judul halaman; Besley slab serif dengan penekanan italic terakota."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraf, navigasi, tombol, dan kontrol."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Label kapital berjarak lebar untuk jam buka, kategori, dan status."
+      }
+    },
+    "shadows": [
+      {
+        "name": "photo",
+        "value": "0 24px 48px -28px rgba(34, 22, 16, 0.55), 0 3px 10px rgba(34, 22, 16, 0.08)",
+        "purpose": "Foto berbingkai: hero, sorotan, tentang."
+      },
+      {
+        "name": "sheet",
+        "value": "0 18px 36px -24px rgba(34, 22, 16, 0.4)",
+        "purpose": "Catatan tempel, hover kartu produk, panel formulir."
+      },
+      {
+        "name": "dark-lift",
+        "value": "0 28px 50px -25px rgba(0, 0, 0, 0.7)",
+        "purpose": "Kartu jam buka di atas blok espresso."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22,1,0.36,1)",
+        "purpose": "Semua transisi state dan gerak masuk."
+      },
+      {
+        "name": "tick",
+        "value": "38s",
+        "purpose": "Durasi satu putaran ticker suasana."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-collapse",
+        "value": "940px"
+      },
+      {
+        "name": "two-col-collapse",
+        "value": "960px"
+      },
+      {
+        "name": "catalog-single",
+        "value": "860px"
+      },
+      {
+        "name": "gallery-single",
+        "value": "680px"
+      },
+      {
+        "name": "phone",
+        "value": "580px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Aksi utama di atas kertas terang: lihat menu, kirim pesan, reservasi.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Lihat menu sore <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.95rem 1.45rem;border:1.5px solid transparent;border-radius:var(--radius-xs,3px);background:var(--terracotta,#b24a24);color:var(--paper-light,#fbf5ea);font-family:\"Karla\",\"Avenir Next\",\"Segoe UI\",system-ui,sans-serif;font-size:.95rem;font-weight:700;line-height:1.1;letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background-color .25s cubic-bezier(0.22,1,0.36,1),transform .25s cubic-bezier(0.22,1,0.36,1);}.ds-btn-primary:hover{background:var(--terracotta-deep,#8e3819);}.ds-btn-primary:active{transform:translateY(1px);}.ds-btn-primary:focus-visible{outline:2px solid var(--focus,#8e3819);outline-offset:3px;}.ds-btn-primary svg{transition:transform .3s cubic-bezier(0.22,1,0.36,1);}.ds-btn-primary:hover svg{transform:translateX(4px);}"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Aksi di atas blok espresso, misalnya chat WhatsApp.",
+      "html": "<a class=\"ds-btn-light\" href=\"#\">Chat WhatsApp <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M9 7h8v8\"/></svg></a>",
+      "css": ".ds-btn-light{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.95rem 1.45rem;border:1.5px solid transparent;border-radius:var(--radius-xs,3px);background:var(--paper-light,#fbf5ea);color:var(--espresso,#2a1a12);font-family:\"Karla\",\"Avenir Next\",\"Segoe UI\",system-ui,sans-serif;font-size:.95rem;font-weight:700;line-height:1.1;letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background-color .25s cubic-bezier(0.22,1,0.36,1),color .25s cubic-bezier(0.22,1,0.36,1);}.ds-btn-light:hover{background:var(--caramel,#d99a55);color:var(--ink,#221610);}.ds-btn-light:focus-visible{outline:2px solid var(--caramel,#d99a55);outline-offset:3px;}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Aksi sekunder ringan: simpan/hapus preferensi, tautan ke halaman kontak.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\">Simpan pilihan</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:40px;padding:.65rem 1rem;border:1.5px solid var(--line-strong,rgba(34,22,16,.36));border-radius:var(--radius-xs,3px);background:transparent;color:var(--ink,#221610);font-family:\"Karla\",\"Avenir Next\",\"Segoe UI\",system-ui,sans-serif;font-size:.875rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer;transition:background-color .25s cubic-bezier(0.22,1,0.36,1),border-color .25s cubic-bezier(0.22,1,0.36,1);}.ds-btn-outline:hover{border-color:var(--ink,#221610);background:rgba(34,22,16,.05);}.ds-btn-outline:focus-visible{outline:2px solid var(--focus,#8e3819);outline-offset:3px;}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "description": "Kolom formulir kontak dengan label tegas dan fokus terakota.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-email\">Alamat email</label><input class=\"ds-field-input\" id=\"ds-email\" type=\"email\" placeholder=\"nama@email.com\"><p class=\"ds-field-hint\">Contoh: nama@email.com.</p></div>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:.35rem;min-width:0;font-family:\"Karla\",\"Avenir Next\",\"Segoe UI\",system-ui,sans-serif;}.ds-field-label{color:var(--ink,#221610);font-size:.88rem;font-weight:700;line-height:1.4;}.ds-field-input{width:100%;min-height:46px;padding:.72rem .85rem;border:1px solid var(--line-strong,rgba(34,22,16,.36));border-radius:var(--radius-xs,3px);background:var(--paper,#f3e9d7);color:var(--ink,#221610);font:inherit;font-size:.96rem;line-height:1.45;transition:border-color .2s cubic-bezier(0.22,1,0.36,1),box-shadow .2s cubic-bezier(0.22,1,0.36,1);}.ds-field-input::placeholder{color:#6b594b;opacity:1;}.ds-field-input:focus-visible{border-color:var(--terracotta-deep,#8e3819);outline:2px solid var(--terracotta,#b24a24);outline-offset:1px;background:#fffdf8;}.ds-field-hint{color:var(--ink-soft,#5b4638);font-size:.8rem;}"
+    },
+    {
+      "name": "Filter Button",
+      "kind": "chip",
+      "description": "Tombol filter kategori katalog dengan state aktif gelap.",
+      "html": "<div class=\"ds-filter-row\"><button class=\"ds-filter-button\" type=\"button\" aria-pressed=\"true\">Semua</button><button class=\"ds-filter-button\" type=\"button\" aria-pressed=\"false\">Kopi</button></div>",
+      "css": ".ds-filter-row{display:flex;flex-wrap:wrap;gap:.5rem;font-family:\"Karla\",\"Avenir Next\",\"Segoe UI\",system-ui,sans-serif;}.ds-filter-button{appearance:none;min-height:44px;padding:.62rem 1.05rem;border:1px solid var(--line-strong,rgba(34,22,16,.36));border-radius:var(--radius-xs,3px);background:transparent;color:var(--ink,#221610);font:inherit;font-size:.92rem;font-weight:600;line-height:1.1;cursor:pointer;transition:background-color .25s cubic-bezier(0.22,1,0.36,1),border-color .25s cubic-bezier(0.22,1,0.36,1),color .25s cubic-bezier(0.22,1,0.36,1);}.ds-filter-button:hover{border-color:var(--ink,#221610);background:rgba(34,22,16,.05);}.ds-filter-button[aria-pressed=\"true\"]{border-color:var(--ink,#221610);background:var(--ink,#221610);color:var(--paper-light,#fbf5ea);}.ds-filter-button:focus-visible{outline:2px solid var(--terracotta,#b24a24);outline-offset:3px;}"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "product-card",
+      "description": "Kartu katalog horizontal dengan gambar, kategori, stok, harga, dan tautan pesan.",
+      "html": "<article class=\"ds-product-card\"><div class=\"ds-product-media\" aria-hidden=\"true\"></div><div class=\"ds-product-body\"><div class=\"ds-product-meta\"><span class=\"ds-product-cat\">Kopi</span><span class=\"ds-product-stock\">Tersedia · 12</span></div><h3 class=\"ds-product-title\">Kopi Susu Sore</h3><p class=\"ds-product-desc\">Kopi susu dingin dengan espresso lokal dan gula aren.</p><div class=\"ds-product-foot\"><span class=\"ds-product-price\">Rp 15.000</span><span class=\"ds-product-cta\">Pesan →</span></div></div></article>",
+      "css": ".ds-product-card{display:grid;grid-template-columns:minmax(8rem,38%) minmax(0,1fr);overflow:hidden;border:1px solid var(--line,rgba(34,22,16,.15));border-radius:var(--radius-sm,6px);background:var(--paper-light,#fbf5ea);font-family:\"Karla\",\"Avenir Next\",\"Segoe UI\",system-ui,sans-serif;transition:transform .4s cubic-bezier(0.22,1,0.36,1),box-shadow .4s cubic-bezier(0.22,1,0.36,1);}.ds-product-card:hover{box-shadow:0 18px 36px -24px rgba(34,22,16,.4);transform:translateY(-4px);}.ds-product-media{min-height:220px;background:radial-gradient(circle at 60% 40%,#d99a55 0 28%,#6b412b 29% 55%,#e8d8bf 56%);}.ds-product-body{display:flex;flex-direction:column;gap:.5rem;padding:1.2rem;}.ds-product-meta{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;}.ds-product-cat{color:var(--terracotta-deep,#8e3819);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}.ds-product-stock{color:#2f5b3a;font-size:.78rem;font-weight:700;}.ds-product-title{margin:0;color:var(--ink,#221610);font-family:\"Besley\",\"Iowan Old Style\",Georgia,serif;font-size:1.4rem;font-weight:700;line-height:1.12;}.ds-product-desc{flex:1;margin:0;color:var(--ink-soft,#5b4638);font-size:.92rem;line-height:1.55;}.ds-product-foot{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.8rem;border-top:1px dashed rgba(34,22,16,.36);}.ds-product-price{color:var(--ink,#221610);font-size:1.08rem;font-weight:700;font-variant-numeric:tabular-nums;}.ds-product-cta{color:var(--terracotta-deep,#8e3819);font-size:.88rem;font-weight:700;}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Lencana kecil terakota untuk menandai menu unggulan dan status unggulan.",
+      "html": "<span class=\"ds-tag\">Unggulan</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;padding:.28rem .55rem;border-radius:var(--radius-xs,3px);background:var(--terracotta,#b24a24);color:var(--paper-light,#fbf5ea);font-family:\"Karla\",\"Avenir Next\",\"Segoe UI\",system-ui,sans-serif;font-size:.76rem;font-weight:700;line-height:1.25;letter-spacing:.02em;}"
+    },
+    {
+      "name": "Visit Hours Card",
+      "kind": "card",
+      "description": "Kartu jam buka dan alamat bergaya lembar kertas di atas blok espresso.",
+      "html": "<div class=\"ds-visit-wrap\"><div class=\"ds-visit-card\"><p class=\"ds-visit-label\">Jam buka</p><p class=\"ds-visit-hours\">13.00 <span>—</span> 18.00</p><p class=\"ds-visit-days\">Setiap hari · WIB</p><hr><p class=\"ds-visit-label\">Alamat</p><address class=\"ds-visit-address\">Jl. Gadjah Mada, Pekalongan, Jawa Tengah</address></div></div>",
+      "css": ".ds-visit-wrap{padding:1.5rem;border-radius:14px;background:var(--espresso,#2a1a12);font-family:\"Karla\",\"Avenir Next\",\"Segoe UI\",system-ui,sans-serif;}.ds-visit-card{padding:1.8rem;border:1px solid rgba(34,22,16,.15);border-radius:6px;background:var(--paper-light,#fbf5ea);color:var(--ink,#221610);box-shadow:0 28px 50px -25px rgba(0,0,0,.7);transform:rotate(1.5deg);}.ds-visit-label{margin:0;color:var(--terracotta-deep,#8e3819);font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}.ds-visit-hours{margin:.25rem 0 0;font-family:\"Besley\",\"Iowan Old Style\",Georgia,serif;font-size:2.8rem;font-weight:700;line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;}.ds-visit-hours span{color:var(--terracotta,#b24a24);font-weight:500;}.ds-visit-days{margin:.35rem 0 0;color:var(--ink-soft,#5b4638);font-size:.9rem;}.ds-visit-card hr{margin:1.4rem 0;border:0;border-top:1px dashed rgba(34,22,16,.36);}.ds-visit-address{margin-top:.3rem;font-family:\"Besley\",\"Iowan Old Style\",Georgia,serif;font-size:1.3rem;font-style:normal;font-weight:600;line-height:1.32;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Jurnal Sore di Atas Kertas",
+    "overview": "Cafe Sore dihadirkan sebagai halaman jurnal sore yang dicetak di atas kertas krem hangat: judul slab-serif besar, aksen terakota, catatan tempel, garis buku besar untuk daftar harga, dan blok espresso gelap untuk jam buka. Arah ini datang dari momen sore di Jl. Gadjah Mada — cahaya miring, uap kopi, dan obrolan yang tidak terburu-buru. Setiap halaman memakai ritme editorial yang sama: pembuka lapang dengan satu gagasan besar, isi yang tersusun seperti lembar katalog atau catatan harian, lalu penutup gelap yang mengajak mampir atau menghubungi.",
+    "keyCharacteristics": [
+      "Kertas hangat berbutir dengan tinta arang gelap dan aksen terakota.",
+      "Besley (slab serif variabel) untuk display, Karla untuk isi; penekanan memakai italic terakota.",
+      "Tagihan katalog, garis putus-putus, stempel miring, dan catatan tempel sebagai detail khas.",
+      "Blok espresso gelap untuk ajakan berkunjung, footer, dan panel audio.",
+      "Gerak terbatas: penyusunan hero, ticker suasana, piringan audio berputar, dan transisi hover."
+    ],
+    "rules": [
+      {
+        "name": "Aturan Kontras",
+        "body": "Teks terakota di atas paper tidak boleh memakai terracotta; gunakan terracotta-deep. Di atas espresso, aksen memakai caramel atau paper-light.",
+        "section": "colors"
+      },
+      {
+        "name": "Aturan Satu Penekanan",
+        "body": "Setiap judul hanya menekankan satu frasa dengan <em> italic terakota; jangan memberi italic pada seluruh judul atau lebih dari satu frasa dalam satu judul.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Pertahankan latar kertas paper dengan tekstur butir halus dan permukaan terangkat paper-light.",
+      "Pakai Besley untuk semua judul dan Karla untuk isi, label, tombol, dan kontrol.",
+      "Pakai italic terakota hanya untuk satu frasa penekanan dalam judul.",
+      "Jaga kontras teks minimal 4,5:1 (gunakan terracotta-deep untuk teks terakota di atas kertas).",
+      "Tampilkan state kosong, galat, sukses, dan fokus yang jelas pada setiap kontrol.",
+      "Hormati prefers-reduced-motion; matikan ticker, animasi hero, dan putaran piringan audio saat diminta.",
+      "Tempatkan aksi nyata di setiap halaman: lihat menu, WhatsApp, reservasi, atau petunjuk arah."
+    ],
+    "donts": [
+      "Memakai gradasi neon ungu-biru, glassmorphism dekoratif, atau teks bergradasi.",
+      "Menambah testimoni palsu, penghargaan, angka penjualan, atau harga yang tidak ada di data/products.json.",
+      "Memakai emoji atau glyph Unicode sebagai ikon; gambar panah dan ikon sebagai SVG inline.",
+      "Membuat tombol atau lencana berbentuk pil, atau sudut membulat seragam di semua elemen.",
+      "Memakai bayangan blok keras, garis aksen satu sisi pada kotak membulat, atau kartu di dalam kartu.",
+      "Menambah pustaka, framework, atau CDN eksternal; font sudah di-host sendiri di assets/fonts/.",
+      "Mengubah jalur relatif ../ atau memindahkan berkas keluar dari html/, css/, js/, data/, assets/."
+    ]
+  }
+}

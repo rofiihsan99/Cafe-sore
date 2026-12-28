@@ -3,121 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cafe Sore - Kontak Kami</title>
-
+    <title>Kontak &amp; Reservasi — Cafe Sore Pekalongan</title>
+    <meta name="description" content="Reservasi meja, tanya stok menu, atau ajak kerja sama dengan Cafe Sore Pekalongan. Hubungi lewat formulir atau WhatsApp, buka setiap hari 13.00–18.00 WIB.">
+    <meta name="theme-color" content="#f3e9d7">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a1a12'/%3E%3Ccircle cx='32' cy='30' r='15' fill='%23d99a55'/%3E%3Cpath d='M18 31h28a14 14 0 0 1-28 0z' fill='%23fbf5ea'/%3E%3C/svg%3E">
+    <link rel="preload" href="../assets/fonts/besley-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/app.js" defer></script>
     <script src="../js/form.js" defer></script>
-    <script src="../js/newsletter.js" defer></script>
-    <link rel="icon" href="data:,">
 </head>
 <body>
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
 
-    <header>
-        <h1>Cafe Sore</h1>
-        <p>Nongkrong dan ngafe santai di Pekalongan.</p>
-        <img src="../assets/images/cafeS.jpeg" alt="Suasana interior Cafe Sore Pekalongan" width="500">
-        <nav>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="../assets/images/logo-mark.jpeg" alt="" width="330" height="282">
+            <span class="brand-name">Cafe <em>Sore</em></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Navigasi utama">
             <ul>
                 <li><a href="index.html">Beranda</a></li>
-                <li><a href="tentang.html">Tentang Kami</a></li>
-                <li><a href="produk.html">Katalog Produk</a></li>
+                <li><a href="produk.html">Menu</a></li>
                 <li><a href="galeri.html">Galeri</a></li>
-                <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+                <li><a href="kontak.html" aria-current="page">Kontak</a></li>
+                <li class="nav-cta"><a href="#form">Reservasi meja</a></li>
             </ul>
         </nav>
+        <a class="btn btn--primary btn--small header-cta" href="#form">Reservasi meja</a>
     </header>
 
-    <main>
-        <section class="section">
-            <h2>Hubungi Cafe Sore</h2>
-            <p id="status-form" class="status" aria-live="polite">Silakan isi formulir di bawah ini dengan lengkap untuk menghubungi kami.</p>
-            <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
-
-            <form id="form-kontak" action="#" method="post" novalidate>
-                <div class="field">
-                    <label for="nama">Nama Lengkap</label>
-                    <input id="nama" name="nama" type="text" autocomplete="name" required minlength="3" aria-describedby="nama-error">
-                    <p id="nama-error" class="field-error" aria-live="polite"></p>
-                </div>
-
-                <div class="field">
-                    <label for="email">Alamat Email</label>
-                    <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
-                    <p id="email-error" class="field-error" aria-live="polite"></p>
-                </div>
-
-                <div class="field">
-                    <label for="telepon">Nomor WhatsApp</label>
-                    <input id="telepon" name="telepon" type="tel" pattern="^08[0-9]{8,11}$" placeholder="Contoh: 081234567890" aria-describedby="telepon-error">
-                    <p id="telepon-error" class="field-error" aria-live="polite"></p>
-                </div>
-
-                <fieldset class="field-group preference-panel">
-                    <legend>Preferensi Pelanggan Lokal</legend>
-                    <p class="preference-note">Simpan preferensi pilihan paket dan topik Anda agar otomatis terisi kembali saat mengunjungi situs Cafe Sore.</p>
-
-                    <div class="field">
-                        <label for="paket">Pilihan Paket</label>
-                        <select id="paket" name="paket" required aria-describedby="paket-error">
-                            <option value="">-- Pilih Paket --</option>
-                            <option value="rumahan">Paket Rumahan (Kopi Botol)</option>
-                            <option value="kantor">Paket Kantor (Coffee Break)</option>
-                            <option value="reseller">Paket Reseller / Partnership</option>
-                        </select>
-                        <p id="paket-error" class="field-error" aria-live="polite"></p>
-                    </div>
-
-                    <fieldset class="field-group">
-                        <legend>Topik Pertanyaan</legend>
-                        <div>
-                            <input type="radio" id="topik-produk" name="topik" value="produk">
-                            <label for="topik-produk">Ketersediaan Produk & Menu</label>
-                        </div>
-                        <div>
-                            <input type="radio" id="topik-reservasi" name="topik" value="reservasi">
-                            <label for="topik-reservasi">Reservasi Tempat / Event</label>
-                        </div>
-                        <div>
-                            <input type="radio" id="topik-kerjasama" name="topik" value="kerjasama">
-                            <label for="topik-kerjasama">Kerjasama UMKM & Kemitraan</label>
-                        </div>
-                        <p id="topik-error" class="field-error" aria-live="polite"></p>
-                    </fieldset>
-
-                    <div class="preference-actions">
-                        <button type="button" id="btn-simpan-pref" class="pref-button pref-button--save">Simpan Preferensi</button>
-                        <button type="button" id="btn-hapus-pref" class="pref-button pref-button--delete">Hapus Preferensi</button>
-                    </div>
-                    <p id="status-pref" class="status" aria-live="polite"></p>
-                </fieldset>
-
-                <div class="field">
-                    <label for="pesan">Pesan / Pertanyaan</label>
-                    <textarea id="pesan" name="pesan" rows="4" required minlength="20" aria-describedby="pesan-error"></textarea>
-                    <p id="pesan-error" class="field-error" aria-live="polite"></p>
-                </div>
-
-                <div class="field checkbox-field">
-                    <input type="checkbox" id="setuju" name="setuju" required aria-describedby="setuju-error">
-                    <label for="setuju">Saya menyetujui data ini ditampilkan di preview lokal.</label>
-                    <p id="setuju-error" class="field-error" aria-live="polite"></p>
-                </div>
-
-                <button type="submit" class="filter-button is-active" style="width: 100%; margin-top: 15px;">Kirim Pesan</button>
-            </form>
-
-            <div id="panel-preview" class="preview-box" style="margin-top: 25px; text-align: left; display: none;">
-                <h3>Preview Data Terkirim</h3>
-                <pre id="preview-form" style="background: #faf8f5; padding: 15px; border-radius: 8px; border: 1px solid #ccc;"></pre>
+    <main id="main" tabindex="-1">
+        <section class="page-head" aria-labelledby="page-title">
+            <span class="head-sun" aria-hidden="true"></span>
+            <div class="wrap">
+                <h1 id="page-title">Rencanakan <em>soremu.</em></h1>
+                <p class="lead">Reservasi meja, tanya stok menu, atau ajak kerja sama untuk acara dan paket kantor. Isi formulir di bawah atau langsung sapa kami lewat WhatsApp.</p>
             </div>
         </section>
 
+        <section id="form" class="section contact" aria-label="Kontak dan formulir Cafe Sore">
+            <div class="wrap contact-grid">
+                <aside class="contact-info" aria-labelledby="visit-info-title">
+                    <h2 id="visit-info-title">Mampir ke Cafe Sore</h2>
+                    <dl class="contact-list">
+                        <div>
+                            <dt>Alamat</dt>
+                            <dd><address>Jl. Gadjah Mada, Pekalongan, Jawa Tengah</address></dd>
+                        </div>
+                        <div>
+                            <dt>Jam buka</dt>
+                            <dd>Setiap hari, 13.00–18.00 WIB</dd>
+                        </div>
+                        <div>
+                            <dt>WhatsApp</dt>
+                            <dd><a href="https://wa.me/6281157551964" target="_blank" rel="noopener">0811-5755-1964</a></dd>
+                        </div>
+                        <div>
+                            <dt>Peta</dt>
+                            <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+Sore+Jl.+Gadjah+Mada+Pekalongan" target="_blank" rel="noopener">Buka di Google Maps</a></dd>
+                        </div>
+                    </dl>
+                    <p class="contact-note">Kami membalas pesan selama jam buka. Untuk reservasi di hari yang sama, WhatsApp biasanya lebih cepat.</p>
+                </aside>
+
+                <div class="form-panel">
+                    <h2>Kirim pesan</h2>
+                    <p id="status-form" class="form-intro">Isi formulir di bawah, lalu lanjutkan ke WhatsApp untuk mengirim pesan. Kolom bertanda <span class="req">*</span> wajib diisi.</p>
+                    <p id="form-feedback" class="form-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+
+                    <form id="form-kontak" action="#" method="post" novalidate>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="nama">Nama lengkap <span class="req" aria-hidden="true">*</span></label>
+                                <input id="nama" name="nama" type="text" autocomplete="name" required minlength="3" aria-describedby="nama-error">
+                                <p id="nama-error" class="field-error" aria-live="polite" aria-atomic="true"></p>
+                            </div>
+                            <div class="field">
+                                <label for="email">Alamat email <span class="req" aria-hidden="true">*</span></label>
+                                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+                                <p id="email-error" class="field-error" aria-live="polite" aria-atomic="true"></p>
+                            </div>
+                        </div>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="telepon">Nomor WhatsApp <span class="field-hint">(opsional)</span></label>
+                                <input id="telepon" name="telepon" type="tel" autocomplete="tel" inputmode="tel" pattern="^08[0-9]{8,11}$" placeholder="08xxxxxxxxxx" aria-describedby="telepon-hint telepon-error">
+                                <p id="telepon-hint" class="field-hint">Agar kami bisa membalas lebih cepat. Contoh: 081234567890.</p>
+                                <p id="telepon-error" class="field-error" aria-live="polite" aria-atomic="true"></p>
+                            </div>
+                            <div class="field">
+                                <label for="paket">Pilihan paket <span class="req" aria-hidden="true">*</span></label>
+                                <select id="paket" name="paket" required aria-describedby="paket-error">
+                                    <option value="">Pilih paket…</option>
+                                    <option value="rumahan">Paket Rumahan (Kopi Botol)</option>
+                                    <option value="kantor">Paket Kantor (Coffee Break)</option>
+                                    <option value="reseller">Paket Reseller / Kemitraan</option>
+                                </select>
+                                <p id="paket-error" class="field-error" aria-live="polite" aria-atomic="true"></p>
+                            </div>
+                        </div>
+
+                        <fieldset class="fieldset" aria-describedby="topik-error">
+                            <legend>Topik pertanyaan <span class="req" aria-hidden="true">*</span></legend>
+                            <div class="choice-group">
+                                <label class="choice" for="topik-produk">
+                                    <input type="radio" id="topik-produk" name="topik" value="produk" required aria-describedby="topik-error">
+                                    Ketersediaan menu
+                                </label>
+                                <label class="choice" for="topik-reservasi">
+                                    <input type="radio" id="topik-reservasi" name="topik" value="reservasi" required aria-describedby="topik-error">
+                                    Reservasi tempat atau acara
+                                </label>
+                                <label class="choice" for="topik-kerjasama">
+                                    <input type="radio" id="topik-kerjasama" name="topik" value="kerjasama" required aria-describedby="topik-error">
+                                    Kerja sama UMKM &amp; kemitraan
+                                </label>
+                            </div>
+                            <p id="topik-error" class="field-error" aria-live="polite" aria-atomic="true"></p>
+                        </fieldset>
+
+                        <div class="field">
+                            <label for="pesan">Pesan atau pertanyaan <span class="req" aria-hidden="true">*</span></label>
+                            <textarea id="pesan" name="pesan" rows="5" required minlength="20" placeholder="Ceritakan kebutuhanmu, misalnya jumlah orang dan rencana jam kunjungan." aria-describedby="pesan-hint pesan-error"></textarea>
+                            <p id="pesan-hint" class="field-hint">Minimal 20 karakter.</p>
+                            <p id="pesan-error" class="field-error" aria-live="polite" aria-atomic="true"></p>
+                        </div>
+
+                        <fieldset class="pref-panel">
+                            <legend>Simpan pilihan untuk kunjungan berikutnya</legend>
+                            <p class="pref-note">Paket dan topik yang kamu pilih bisa disimpan di perangkat ini, supaya formulir terisi otomatis lain kali.</p>
+                            <div class="pref-actions">
+                                <button type="button" id="btn-simpan-pref" class="btn btn--outline btn--small">Simpan pilihan</button>
+                                <button type="button" id="btn-hapus-pref" class="btn btn--outline btn--small">Hapus pilihan</button>
+                            </div>
+                            <p id="status-pref" class="status-line" aria-live="polite" aria-atomic="true"></p>
+                        </fieldset>
+
+                        <div class="field checkbox-field">
+                            <input type="checkbox" id="setuju" name="setuju" required aria-describedby="setuju-error">
+                            <label for="setuju">Saya setuju data ini digunakan untuk membalas pesan saya. <span class="req" aria-hidden="true">*</span></label>
+                            <p id="setuju-error" class="field-error" aria-live="polite" aria-atomic="true"></p>
+                        </div>
+
+                        <button type="submit" class="btn btn--primary btn--full">Kirim pesan</button>
+                    </form>
+
+                    <section id="panel-preview" class="preview-panel" hidden aria-labelledby="preview-title" tabindex="-1">
+                        <h3 id="preview-title">Ringkasan pesan</h3>
+                        <p class="preview-note">Data belum terkirim. Periksa kembali, lalu lanjutkan ke WhatsApp untuk mengirim pesan ke barista.</p>
+                        <dl id="preview-form" class="preview-list"></dl>
+                        <a id="wa-link" class="btn btn--primary" href="https://wa.me/6281157551964" target="_blank" rel="noopener">
+                            Lanjutkan ke WhatsApp
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                        </a>
+                    </section>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Cafe Sore Pekalongan. All rights reserved.</p>
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div class="footer-brand">
+                <img class="footer-mark" src="../assets/images/logo-mark.jpeg" alt="" width="330" height="282" loading="lazy">
+                <p class="footer-name">Cafe <em>Sore</em></p>
+                <p>Kopi, camilan hangat, dan sore yang pelan-pelan. Di Jl. Gadjah Mada, Pekalongan.</p>
+            </div>
+            <div class="footer-col">
+                <h2 class="footer-label">Buka</h2>
+                <p>Setiap hari<br><strong>13.00–18.00 WIB</strong></p>
+            </div>
+            <div class="footer-col">
+                <h2 class="footer-label">Mampir</h2>
+                <address>Jl. Gadjah Mada,<br>Pekalongan, Jawa Tengah</address>
+                <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+Sore+Jl.+Gadjah+Mada+Pekalongan" target="_blank" rel="noopener">Petunjuk arah</a></p>
+            </div>
+            <div class="footer-col">
+                <h2 class="footer-label">Sapa</h2>
+                <p><a href="https://wa.me/6281157551964" target="_blank" rel="noopener">WhatsApp 0811-5755-1964</a></p>
+                <p><a href="#form">Kirim pesan atau reservasi</a></p>
+            </div>
+        </div>
+        <div class="wrap footer-bottom">
+            <p>&copy; <span data-year>2026</span> Cafe Sore Pekalongan.</p>
+            <p>Dibuat pelan-pelan di Pekalongan.</p>
+        </div>
     </footer>
-
 </body>
 </html>

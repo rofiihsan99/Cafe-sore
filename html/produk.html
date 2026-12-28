@@ -3,106 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cafe Sore - Katalog Produk</title>
-
+    <title>Menu — Cafe Sore Pekalongan</title>
+    <meta name="description" content="Katalog menu Cafe Sore Pekalongan: Kopi Susu Sore, Americano Senja, Matcha Latte Sore, dan Roti Bakar Sore lengkap dengan harga dan ketersediaan.">
+    <meta name="theme-color" content="#f3e9d7">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a1a12'/%3E%3Ccircle cx='32' cy='30' r='15' fill='%23d99a55'/%3E%3Cpath d='M18 31h28a14 14 0 0 1-28 0z' fill='%23fbf5ea'/%3E%3C/svg%3E">
+    <link rel="preload" href="../assets/fonts/besley-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="icon" href="data:,">
+    <script src="../js/app.js" defer></script>
+    <script src="../js/catalog-api.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
 
-    <header>
-        <h1>Cafe Sore</h1>
-        <p>Nongkrong dan ngafe santai di Pekalongan.</p>
-        <img src="../assets/images/cafeS.jpeg" alt="Suasana interior dan meja kopi Cafe Sore Pekalongan" width="500">
-        <nav>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="../assets/images/logo-mark.jpeg" alt="" width="330" height="282">
+            <span class="brand-name">Cafe <em>Sore</em></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu navigasi">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Navigasi utama">
             <ul>
                 <li><a href="index.html">Beranda</a></li>
-                <li><a href="tentang.html">Tentang Kami</a></li>
-                <li><a href="produk.html">Katalog Produk</a></li>
+                <li><a href="produk.html" aria-current="page">Menu</a></li>
                 <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
                 <li><a href="kontak.html">Kontak</a></li>
+                <li class="nav-cta"><a href="kontak.html#form">Reservasi meja</a></li>
             </ul>
         </nav>
+        <a class="btn btn--primary btn--small header-cta" href="kontak.html#form">Reservasi meja</a>
     </header>
 
-    <main>
-       
-        <section class="section" aria-labelledby="produk-dinamis-title">
-            <div class="section-header">
-                <p class="eyebrow">Data JSON & Fetch API</p>
-                <h2 id="produk-dinamis-title">Katalog Produk Dinamis</h2>
-                <p id="catalog-status" class="catalog-status" aria-live="polite">Menyiapkan katalog produk...</p>
-                <p id="produk-ringkasan">Menunggu data produk.</p>
-                <p id="produk-unggulan">Produk unggulan akan muncul setelah data dimuat.</p>
-            </div>
-
-            <!-- Bilah Tombol Filter Kategori -->
-            <div class="filter-bar" aria-label="Filter kategori produk">
-                <button type="button" class="filter-button is-active" data-filter="Semua">Semua</button>
-                <button type="button" class="filter-button" data-filter="Kopi">Kopi</button>
-                <button type="button" class="filter-button" data-filter="Non-Kopi">Non-Kopi</button>
-                <button type="button" class="filter-button" data-filter="Snack">Snack</button>
-                <button type="button" class="filter-button" data-filter="Bundling">Bundling</button>
-            </div>
-
-            
-            <div id="produk-dinamis" class="js-product-grid"></div>
-        </section>
-
-        <section id="highlight-produk">
-            <h2>Produk Unggulan Kami</h2>
-            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                <figure style="margin: 0;">
-                    <img src="../assets/images/kopi-susu.jpeg" alt="Segelas Kopi Susu Sore dingin dengan es batu" style="width: 300px; height: 300px; object-fit: cover; border-radius: 8px;">
-                    <figcaption style="text-align: center; margin-top: 10px;">Signature drink: Kopi Susu Sore</figcaption>
-                </figure>
-                <figure style="margin: 0;">
-                    <img src="../assets/images/Roti-bakar.jpeg" alt="Roti bakar hangat dengan isian lumer" style="width: 300px; height: 300px; object-fit: cover; border-radius: 8px;">
-                    <figcaption style="text-align: center; margin-top: 10px;">Camilan favorit: Roti Bakar Sore</figcaption>
-                </figure>
+    <main id="main" tabindex="-1">
+        <section class="page-head" aria-labelledby="page-title">
+            <span class="head-sun" aria-hidden="true"></span>
+            <div class="wrap">
+                <h1 id="page-title">Menu <em>sore.</em></h1>
+                <p class="lead">Semua yang sedang tersedia di Cafe Sore, lengkap dengan harga dan stok hari ini. Pilih kategori untuk menyaring, lalu pesan langsung lewat WhatsApp atau mampir ke Jl. Gadjah Mada.</p>
             </div>
         </section>
 
-        <section id="tabel-menu">
-            <h2>Daftar Harga</h2>
-            <table border="1" style="width: 100%; border-collapse: collapse; text-align: left;">
-                <caption>Daftar Harga dan Menu Cafe Sore</caption>
-                <thead style="background-color: #f2f2f2;">
-                    <tr>
-                        <th scope="col" style="padding: 10px;">Nama Menu</th>
-                        <th scope="col" style="padding: 10px;">Kategori</th>
-                        <th scope="col" style="padding: 10px;">Harga</th>
-                        <th scope="col" style="padding: 10px;">Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th scope="row" style="padding: 10px;">Kopi Susu Sore</th>
-                        <td style="padding: 10px;">Kopi Dingin</td>
-                        <td style="padding: 10px;">Rp 15.000</td>
-                        <td style="padding: 10px;">Tersedia</td>
-                    </tr>
-                    <tr>
-                        <th scope="row" style="padding: 10px;">Americano Senja</th>
-                        <td style="padding: 10px;">Kopi Panas/Dingin</td>
-                        <td style="padding: 10px;">Rp 12.000</td>
-                        <td style="padding: 10px;">Tersedia</td>
-                    </tr>
-                    <tr>
-                        <th scope="row" style="padding: 10px;">Roti Bakar Sore</th>
-                        <td style="padding: 10px;">Snack</td>
-                        <td style="padding: 10px;">Rp 12.000</td>
-                        <td style="padding: 10px;">Tersedia</td>
-                    </tr>
-                </tbody>
-            </table>
+        <section class="section catalog" aria-labelledby="catalog-title">
+            <div class="wrap">
+                <div class="catalog-head">
+                    <h2 id="catalog-title">Daftar menu</h2>
+                    <p id="produk-unggulan" class="catalog-featured">Unggulan sore ini: Kopi Susu Sore dan Roti Bakar Sore.</p>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="Filter kategori produk">
+                    <button type="button" class="filter-button is-active" data-filter="Semua" aria-pressed="true">Semua</button>
+                    <button type="button" class="filter-button" data-filter="Kopi" aria-pressed="false">Kopi</button>
+                    <button type="button" class="filter-button" data-filter="Non-Kopi" aria-pressed="false">Non-Kopi</button>
+                    <button type="button" class="filter-button" data-filter="Snack" aria-pressed="false">Snack</button>
+                    <button type="button" class="filter-button" data-filter="Bundling" aria-pressed="false">Bundling</button>
+                </div>
+
+                <p id="catalog-status" class="catalog-status" role="status" aria-live="polite">Memuat menu…</p>
+                <div id="produk-dinamis" class="menu-grid"></div>
+            </div>
+        </section>
+
+        <section class="section order-note" aria-labelledby="order-title">
+            <div class="wrap note-grid">
+                <h2 id="order-title">Cara <em>pesan.</em></h2>
+                <ol class="steps">
+                    <li>
+                        <div>
+                            <h3>Pilih menu</h3>
+                            <p>Catat sajian yang kamu mau dari katalog di atas. Menu bertanda Unggulan adalah pilihan yang kami soroti sore ini.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Chat WhatsApp</h3>
+                            <p>Tekan tombol pesan pada menu; pesannya akan terisi otomatis. Barista mengonfirmasi ketersediaan dan waktu kunjunganmu.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Mampir dan nikmati</h3>
+                            <p>Datang sesuai waktu yang disepakati. Kalau ingin memastikan tempat duduk, reservasi meja lewat halaman Kontak.</p>
+                        </div>
+                    </li>
+                </ol>
+                <p class="note-small">Stok di halaman ini diperbarui manual, dan harga dapat berubah sewaktu-waktu. Kalau menu favoritmu sedang habis, tanyakan lewat WhatsApp—kami kabari begitu tersedia lagi. Untuk paket kantor, acara, atau kemitraan, <a class="link-arrow" href="kontak.html#form">isi formulir di halaman Kontak</a>.</p>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Cafe Sore Pekalongan. All rights reserved.</p>
+    <footer class="site-footer">
+        <div class="wrap footer-grid">
+            <div class="footer-brand">
+                <img class="footer-mark" src="../assets/images/logo-mark.jpeg" alt="" width="330" height="282" loading="lazy">
+                <p class="footer-name">Cafe <em>Sore</em></p>
+                <p>Kopi, camilan hangat, dan sore yang pelan-pelan. Di Jl. Gadjah Mada, Pekalongan.</p>
+            </div>
+            <div class="footer-col">
+                <h2 class="footer-label">Buka</h2>
+                <p>Setiap hari<br><strong>13.00–18.00 WIB</strong></p>
+            </div>
+            <div class="footer-col">
+                <h2 class="footer-label">Mampir</h2>
+                <address>Jl. Gadjah Mada,<br>Pekalongan, Jawa Tengah</address>
+                <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+Sore+Jl.+Gadjah+Mada+Pekalongan" target="_blank" rel="noopener">Petunjuk arah</a></p>
+            </div>
+            <div class="footer-col">
+                <h2 class="footer-label">Sapa</h2>
+                <p><a href="https://wa.me/6281157551964" target="_blank" rel="noopener">WhatsApp 0811-5755-1964</a></p>
+                <p><a href="kontak.html#form">Kirim pesan atau reservasi</a></p>
+            </div>
+        </div>
+        <div class="wrap footer-bottom">
+            <p>&copy; <span data-year>2026</span> Cafe Sore Pekalongan.</p>
+            <p>Dibuat pelan-pelan di Pekalongan.</p>
+        </div>
     </footer>
-
-    <script type="module" src="../js/catalog-api.js"></script>
 </body>
 </html>
