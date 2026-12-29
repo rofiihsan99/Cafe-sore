@@ -3,7 +3,7 @@
 // Katalog menu: memuat assets/data/products.json, filter kategori, dan tautan pesan WhatsApp.
 document.addEventListener("DOMContentLoaded", () => {
   const DATA_URL = "assets/data/products.json";
-  const ASSET_BASE = "../";
+  const ASSET_BASE = "./";
   const WA_NUMBER = "6281157551964";
 
   const catalogStatus = document.querySelector("#catalog-status");
