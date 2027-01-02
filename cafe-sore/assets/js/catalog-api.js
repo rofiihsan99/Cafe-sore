@@ -4,7 +4,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const DATA_URL = "assets/data/products.json";
   const ASSET_BASE = "./";
-  const WA_NUMBER = "6281157551964";
+  const WA_NUMBER = "6281578019664";
 
   const catalogStatus = document.querySelector("#catalog-status");
   const produkGrid = document.querySelector("#produk-dinamis");

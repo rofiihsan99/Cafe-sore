@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("#form-kontak");
   if (!form) return;
 
-  const WA_NUMBER = "6281157551964";
+  const WA_NUMBER = "6281578019664";
   const STORAGE_KEY = "cafe-sore-preferensi-kontak";
 
   const previewPanel = document.querySelector("#panel-preview");
